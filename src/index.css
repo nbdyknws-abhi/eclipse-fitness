@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-fade-in: fadeIn 0.4s ease-out forwards;
+}
+
+/* Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+/* Technical HUD Grid and Dot Matrix Background Texture */
+.bg-grid-texture {
+  position: fixed;
+  inset: 0;
+  background-image:
+    /* Micro dot matrix */
+    radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    /* Technical grid lines */
+    linear-gradient(to right, rgba(255, 255, 255, 0.004) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.004) 1px, transparent 1px);
+  background-size: 20px 20px, 60px 60px, 60px 60px;
+  z-index: -18;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes orb-drift-0 {
+  0%   { transform: translate(-50%, -50%) scale(1);    opacity: 0.04; }
+  100% { transform: translate(-40%, -60%) scale(1.25); opacity: 0.07; }
+}
+@keyframes orb-drift-1 {
+  0%   { transform: translate(-50%, -50%) scale(1.1);  opacity: 0.03; }
+  100% { transform: translate(-65%, -40%) scale(0.9);  opacity: 0.06; }
+}
+@keyframes orb-drift-2 {
+  0%   { transform: translate(-50%, -50%) scale(0.95); opacity: 0.05; }
+  100% { transform: translate(-35%, -55%) scale(1.15); opacity: 0.03; }
+}
+
+@utility spin-slow {
+  animation: spin 25s linear infinite;
+}
+
+@layer base {
+  html, body {
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+  }
+
+  /* Hide default cursor on desktop viewports */
+  @media (min-width: 768px) {
+    html, body, a, button, [role="button"], input, textarea, select, [data-cursor] {
+      cursor: none !important;
+    }
+  }
+
+  /* Custom Scrollbar Styles */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f1f22;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d97706;
+  }
+}
+
+/* Lenis Smooth Scroll Settings */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
